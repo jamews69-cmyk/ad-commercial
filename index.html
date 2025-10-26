@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACFS Operational Manifest</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for a dark, professional look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c; /* Dark blue/gray background */
+        }
+        .header-bg {
+            background-color: #2d3748; /* Slightly lighter header */
+            border-bottom: 4px solid #48bb78; /* Green accent line */
+        }
+        .tab-button {
+            transition: all 0.2s;
+            border-radius: 0.5rem;
+        }
+        .tab-button.active {
+            background-color: #48bb78; /* Green for active tab */
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+        .data-table th, .data-table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: #4a5568;
+            color: white;
+            border-bottom: 2px solid #2d3748;
+        }
+        .data-table tr:nth-child(even) {
+            background-color: #2d3748; /* Alternate row color */
+        }
+        .data-table tr:hover {
+            background-color: #4a5568;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 text-gray-100">
+
+    <div class="max-w-4xl mx-auto rounded-xl shadow-2xl overflow-hidden bg-gray-800">
+        
+        <!-- Header -->
+        <header class="header-bg p-6 text-center">
+            <h1 class="text-3xl font-bold mb-1">AD Commercial Flight Systems (ACFS)</h1>
+            <p class="text-green-300">Logistical Expertise. Guaranteed Transport. Upholding The Box.</p>
+        </header>
+
+        <!-- Program Overview Section -->
+        <div class="p-6 bg-gray-700 text-gray-300">
+            <p class="mb-3 text-sm italic">The ACFS program offers reliable, non-combat commercial transportation services using AD assets, focused on generating stable income for the Chapter Bank.</p>
+            <h3 class="text-lg font-semibold text-green-400 mb-2">Service Tiers:</h3>
+            <ul class="list-disc list-inside ml-4 text-sm">
+                <li>**Economy Class:** Utilizes standard AD ships (e.g., Cutlass, Freelancer). Focus on **Speed, safety, and direct routing.**</li>
+                <li>**First Class:** Utilizes a dedicated luxury charter ship (e.g., 890 Jump). Focus on **Exclusive luxury experience** (3x Economy rate).</li>
+            </ul>
+        </div>
+
+
+        <!-- Navigation Tabs -->
+        <div class="p-4 bg-gray-700 flex flex-wrap gap-2 justify-center border-t border-gray-600">
+            <button id="btn-passenger" class="tab-button active px-4 py-2 text-sm md:text-base bg-gray-600 hover:bg-gray-500" onclick="showSection('passenger-fares')">Passenger Fares</button>
+            <button id="btn-vehicle" class="tab-button px-4 py-2 text-sm md:text-base bg-gray-600 hover:bg-gray-500" onclick="showSection('vehicle-transport')">Vehicle Transport</button>
+            <button id="btn-supplemental" class="tab-button px-4 py-2 text-sm md:text-base bg-gray-600 hover:bg-gray-500" onclick="showSection('supplemental-fees')">Supplemental Fees</button>
+            <button id="btn-operational" class="tab-button px-4 py-2 text-sm md:text-base bg-gray-600 hover:bg-gray-500" onclick="showSection('operational-guidelines')">Operational Guidelines</button>
+            <button id="btn-version" class="tab-button px-4 py-2 text-sm md:text-base bg-gray-600 hover:bg-gray-500" onclick="showSection('version-control')">Version Control</button>
+        </div>
+
+        <!-- Content Area -->
+        <div id="content-container" class="p-6">
+            
+            <!-- 1. Passenger Fares Section -->
+            <section id="passenger-fares" class="content-section">
+                <h2 class="text-2xl font-semibold mb-4 text-green-400">1. Passenger Fares (Non-Combat)</h2>
+                <p class="mb-4 text-sm text-gray-400 italic">All flights are non-combat. Pricing based on single passenger.</p>
+
+                <!-- Stanton Economy -->
+                <h3 class="text-xl font-medium mb-2 mt-4">Stanton System (Economy Class)</h3>
+                <table class="data-table w-full rounded-lg overflow-hidden mb-6">
+                    <thead>
+                        <tr>
+                            <th>Route</th>
+                            <th>Price (UEC)</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Any Point-to-Point (Stanton)</td>
+                            <td>**20,000**</td>
+                            <td>Standard inter-planetary travel (MicroTech, Hurston, ArcCorp, Crusader).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- First Class & Inter-System -->
+                <h3 class="text-xl font-medium mb-2 mt-4">First Class & Inter-System Rates</h3>
+                <p class="mb-4 text-sm text-gray-400 italic">First Class utilizes a luxury charter (e.g., 890 Jump) and is **3x** the Economy Base Rate.</p>
+                <table class="data-table w-full rounded-lg overflow-hidden">
+                    <thead>
+                        <tr>
+                            <th>Route</th>
+                            <th>Economy (UEC)</th>
+                            <th>First Class (UEC)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Stanton Inter-Planet</td>
+                            <td>20,000</td>
+                            <td class="text-green-400">**60,000**</td>
+                        </tr>
+                        <tr>
+                            <td>Stanton to Pyro</td>
+                            <td>40,000</td>
+                            <td class="text-green-400">**120,000**</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 2. Vehicle Transport Section -->
+            <section id="vehicle-transport" class="content-section hidden">
+                <h2 class="text-2xl font-semibold mb-4 text-green-400">2. Vehicle Transport (Stanton Only)</h2>
+                <p class="mb-4 text-sm text-gray-400 italic">Specialized bulk transport for ground vehicles and small ships. Inter-system requires custom quote.</p>
+
+                <table class="data-table w-full rounded-lg overflow-hidden">
+                    <thead>
+                        <tr>
+                            <th>Classification</th>
+                            <th>Example Vehicles</th>
+                            <th>Price (UEC)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Small Ground</td>
+                            <td>Cyclone, ROC, Greycat</td>
+                            <td>**30,000**</td>
+                        </tr>
+                        <tr>
+                            <td>Medium Ground</td>
+                            <td>Ursa Rover, Ballista</td>
+                            <td>**50,000**</td>
+                        </tr>
+                        <tr>
+                            <td>Small Ship</td>
+                            <td>Pisces, Aurora, Merlin</td>
+                            <td>**75,000**</td>
+                        </tr>
+                        <tr>
+                            <td>Medium Ship</td>
+                            <td>Vanguard, Cutlass Black</td>
+                            <td>**125,000**</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 3. Supplemental Fees Section -->
+            <section id="supplemental-fees" class="content-section hidden">
+                <h2 class="text-2xl font-semibold mb-4 text-green-400">3. Supplemental Fees & Charges</h2>
+                <p class="mb-4 text-sm text-gray-400 italic">Fees for deviations, cargo, and premium services. Applied upfront.</p>
+                <table class="data-table w-full rounded-lg overflow-hidden">
+                    <thead>
+                        <tr>
+                            <th>Charge Type</th>
+                            <th>Fee (UEC)</th>
+                            <th>Context</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Excessive Waiting</td>
+                            <td>**5,000 / 15 min.**</td>
+                            <td>Passenger delay over 15 minutes past pickup.</td>
+                        </tr>
+                        <tr>
+                            <td>Emergency Landing</td>
+                            <td>**15,000**</td>
+                            <td>Route deviation due to passenger safety violation.</td>
+                        </tr>
+                        <tr>
+                            <td>Destination Diversion</td>
+                            <td>**10,000 + Fuel**</td>
+                            <td>Destination change requested mid-flight.</td>
+                        </tr>
+                        <tr>
+                            <td>Excess Luggage</td>
+                            <td>**5,000 / SCU**</td>
+                            <td>Baggage exceeding standard personal locker capacity.</td>
+                        </tr>
+                        <tr>
+                            <td>Hazardous Materials</td>
+                            <td>**+50% Base Fare**</td>
+                            <td>Legally transported hazardous materials (requires pre-approval).</td>
+                        </tr>
+                        <tr>
+                            <td>First Class Security Team</td>
+                            <td>**+25,000 / Person**</td>
+                            <td>Charge per additional guard/person on Luxury Charter.</td>
+                        </tr>
+                        <tr>
+                            <td>Unsecured Vehicle</td>
+                            <td>**15,000**</td>
+                            <td>Vehicle not properly secured/powered down before transport.</td>
+                        </tr>
+                        <tr>
+                            <td>Vehicle Fuel Charge</td>
+                            <td>**20,000**</td>
+                            <td>Client vehicle delivered with less than 25% fuel.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- 4. Operational Guidelines Section -->
+            <section id="operational-guidelines" class="content-section hidden">
+                <h2 class="text-2xl font-semibold mb-4 text-green-400">4. Operational Guidelines</h2>
+                
+                <h3 class="text-xl font-medium mb-2 mt-4">General Flight Rules</h3>
+                <ul class="list-disc list-inside ml-4 text-gray-300 space-y-2 text-sm">
+                    <li>**Non-Combat Status:** All ACFS flights are strictly non-combat. Pilots must prioritize evasion, jumping out, or utilizing maximum speed/stealth to avoid conflict. This is a **transport service**, not a security detail.</li>
+                    <li>**Revenue Doctrine:** The full ticket price for all ACFS flights goes directly to the **Chapter Bank**. Crew compensation for pilots will be determined separately by the Captains.</li>
+                </ul>
+
+                <h3 class="text-xl font-medium mb-2 mt-4">Vehicle Transport Rules</h3>
+                <ul class="list-disc list-inside ml-4 text-gray-300 space-y-2 text-sm">
+                    <li>**Pilot Selection:** Only pilots certified for Large/Bulk Cargo operations are authorized to run Vehicle Transport missions.</li>
+                    <li>**Risk Mitigation:** The client must ensure their vehicle is clear of illegal or high-risk cargo prior to transport; any complications will result in forfeiture of the transport fee.</li>
+                    <li>**Inter-System:** Any transport beyond Stanton (e.g., Pyro) requires a **Custom Inter-System Quote**.</li>
+                </ul>
+            </section>
+
+            <!-- 5. Version Control Section (NEW) -->
+            <section id="version-control" class="content-section hidden">
+                <h2 class="text-2xl font-semibold mb-4 text-green-400">5. Version Control & History</h2>
+                <p class="mb-4 text-sm text-gray-400 italic">This manifest is a living document. All updates are logged below. **Current Version: v1.2**</p>
+                <table class="data-table w-full rounded-lg overflow-hidden">
+                    <thead>
+                        <tr>
+                            <th class="w-1/4">Version Tag</th>
+                            <th class="w-1/4">Date</th>
+                            <th>Changes / Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>**v1.2**</td>
+                            <td>[Current Date]</td>
+                            <td>Added **Version Control** tab and moved program summary into a dedicated overview section for clarity.</td>
+                        </tr>
+                        <tr>
+                            <td>v1.1</td>
+                            <td>[Previous Date]</td>
+                            <td>Integrated **Vehicle Transport** pricing and added **Operational Guidelines** tab.</td>
+                        </tr>
+                        <tr>
+                            <td>v1.0</td>
+                            <td>[Initial Date]</td>
+                            <td>Initial launch of AD Commercial Flight Systems (ACFS) Passenger and Supplemental Fees.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript to handle the tab switching and active state
+        function showSection(sectionId) {
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Remove 'active' class from all buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active', 'bg-green-500', 'hover:bg-green-400');
+                button.classList.add('bg-gray-600', 'hover:bg-gray-500');
+            });
+
+            // Show the selected section
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+
+            // Set the active class on the corresponding button
+            // The button ID is derived from the section ID (e.g., 'passenger-fares' -> 'btn-passenger')
+            const activeBtn = document.getElementById(`btn-${sectionId.replace('-fares', '').replace('-transport', '').replace('-fees', '').replace('-guidelines', '').replace('-control', '')}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.classList.remove('bg-gray-600', 'hover:bg-gray-500');
+            }
+        }
+
+        // Initialize by showing the default section
+        window.onload = () => showSection('passenger-fares');
+    </script>
+</body>
+</html>
